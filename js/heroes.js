@@ -1,6 +1,7 @@
 // The heroes. All share one body with bendy arms and legs; each has its own costume and moves.
-const SUITS = ['#ff3b4e', '#ff8a1f', '#ffd02e', '#2ecc57', '#2f86ff', '#9b4dff', '#ff5fb4', '#454a6b'];
-const ALT = { '#ff3b4e': '#ffd23e', '#ff8a1f': '#2f86ff', '#ffd02e': '#ff3b4e', '#2ecc57': '#ffd23e', '#2f86ff': '#ff3b4e', '#9b4dff': '#ffd23e', '#ff5fb4': '#31d0ff', '#454a6b': '#ff3b4e' };
+const SUITS = ['#ff3b4e', '#ff8a1f', '#ffd02e', '#2ecc57', '#2f86ff', '#9b4dff', '#ff5fb4', '#454a6b', '#17c8bf', '#a0683a', '#f4f6ff', '#a4e82a', '#e8b21c', 'rainbow'];
+const ALT = { '#ff3b4e': '#ffd23e', '#ff8a1f': '#2f86ff', '#ffd02e': '#ff3b4e', '#2ecc57': '#ffd23e', '#2f86ff': '#ff3b4e', '#9b4dff': '#ffd23e', '#ff5fb4': '#31d0ff', '#454a6b': '#ff3b4e', '#17c8bf': '#ffd23e', '#a0683a': '#2ecc57', '#f4f6ff': '#ff3b4e', '#a4e82a': '#9b4dff', '#e8b21c': '#ff3b4e' };
+let wearOf = () => ({}); // what a hero is dressed up in: { trim, hat, face }. The game fills this in
 const SKIN = '#f7c08f', SKIN2 = '#e59f6c';
 
 // a = front hand, b = back hand, f = front foot, g = back foot, r = whole-body tilt, u = lean from the hips (feet stay put), wa = weapon angle
@@ -64,7 +65,7 @@ const HEROES = {
     body(k) { line([[-12, -92], [24, -62]], 7, k.d); box(-28, -62, 56, 12, 4, k.d, 4.5); [-8, 12].forEach(x => box(x, -64, 13, 15, 4, k.l, 4)); }, collar: k => k.d,
     head(k, eye, t, q) {
       ell(0, 0, 41, 40, k.l); curve(-37 + q * .5, -12, -30 + q, 32, 4 + q * .5, 38, 5, k.d);
-      c.beginPath(); c.moveTo(-50, -8); c.bezierCurveTo(-54, -66, 50, -68, 52, -14); c.quadraticCurveTo(10, -26, -50, -8); c.closePath(); paint(k.m);
+      if (k.hat) return svg(HAIR, k.m); c.beginPath(); c.moveTo(-50, -8); c.bezierCurveTo(-54, -66, 50, -68, 52, -14); c.quadraticCurveTo(10, -26, -50, -8); c.closePath(); paint(k.m);
       curve(-34, -30, -20, -50, 8, -51, 6, k.l); star(18 + q, -34, 11, '#fff', 4);
     },
     weapon(k, s) { at(0, 0, 0, s, s, () => { box(-30, -3, 24, 13, 5, '#ff9a1f', 4.5); box(-12, -13, 48, 21, 8, '#ff9a1f', 4.5); ell(8, -19, 17, 12, '#4fd2ff', 4.5); ell(4, -23, 5, 3, '#fff', 0); box(36, -9, 18, 11, 4, '#2f86ff', 4.5); }); }
@@ -77,7 +78,7 @@ const HEROES = {
     body(k) { c.beginPath(); c.moveTo(-9, -98); c.lineTo(20, -98); c.lineTo(27, -46); c.lineTo(-15, -46); c.closePath(); paint(k.m, 4.5); at(10, -73, 0, .9, 1, () => star(0, 0, 11, k.a, 4)); box(-28, -60, 56, 9, 4, '#8a5a34', 4); },
     head(k, eye, t, q) {
       const w = Math.sin(t * 6) * 6;
-      c.beginPath(); c.moveTo(0, -38); c.bezierCurveTo(-4, -78, -50, -82 + w, -72, -44 + w); c.bezierCurveTo(-50, -56 + w, -34, -40, -24, -30); c.closePath(); paint(k.a);
+      if (!k.hat) { c.beginPath(); c.moveTo(0, -38); c.bezierCurveTo(-4, -78, -50, -82 + w, -72, -44 + w); c.bezierCurveTo(-50, -56 + w, -34, -40, -24, -30); c.closePath(); paint(k.a); }
       ell(0, 0, 44, 42, '#dfe8f8'); ell(-18, -20, 12, 7, '#fff', 0, -.6);
       c.save(); c.translate(q, 0); box(-14, -18, 57, 44, 15, SKIN, 4.5);
       c.beginPath(); c.moveTo(-20, -14); c.quadraticCurveTo(14, -30, 47, -14); c.lineTo(45, -28); c.quadraticCurveTo(14, -48, -20, -28); c.closePath(); paint('#b9c6de', 4.5);
@@ -96,7 +97,7 @@ const HEROES = {
     head(k, eye, t, q) {
       const e = q * .6; ell(0, 0, 42, 40, SKIN); ell(-31 + e, 8, 7, 9, SKIN, 4); ell(-33 + e, 20, 5, 6, '#ffd23e', 3.5);
       line([[-38, -20], [27 + q, -2], [41, 3]], 4.5); ell(27 + q, -2, 11, 12, OUT, 0);
-      c.beginPath(); c.moveTo(-58, -18); c.bezierCurveTo(-60, -44, -34, -40, -26, -52); c.bezierCurveTo(-14, -76, 32, -76, 40, -50); c.bezierCurveTo(46, -40, 64, -42, 58, -18); c.quadraticCurveTo(0, -38, -58, -18); c.closePath(); paint(k.m);
+      if (k.hat) return svg(HAIR, '#5a3420'); c.beginPath(); c.moveTo(-58, -18); c.bezierCurveTo(-60, -44, -34, -40, -26, -52); c.bezierCurveTo(-14, -76, 32, -76, 40, -50); c.bezierCurveTo(46, -40, 64, -42, 58, -18); c.quadraticCurveTo(0, -38, -58, -18); c.closePath(); paint(k.m);
       c.translate(q, 0); line([[-2, -40], [24, -52]], 5, '#fff'); line([[-2, -52], [24, -40]], 5, '#fff'); ell(11, -50, 9, 8, '#fff', 0); ell(8, -51, 2.2, 2.6, OUT, 0); ell(14, -51, 2.2, 2.6, OUT, 0); c.translate(-q, 0);
     },
     oneEye: true, weapon: (k, s) => sword(s * .95, '#eef6ff', '#ffd23e', true)
@@ -117,7 +118,7 @@ const HEROES = {
       [2, 16, 30, 44].forEach(x => poly([[x - 6, -18], [x + 6, -18], [x, -6]], '#fff', 3.5));
       ell(12, -44, 10, 11, '#fff', 4.5); ell(15, -43, 4.5, 6, OUT, 0); ell(52, -36, 3, 3, OUT, 0); ell(-20, -34, 9, 6, k.l, 0, -.7);
     },
-    low: 4, turn: .5
+    low: 4, turn: .5, hat: [-4, -24], beast: true
   }
 };
 const HERO_IDS = Object.keys(HEROES);
@@ -125,7 +126,7 @@ const HERO_IDS = Object.keys(HEROES);
 const NECK = [7, -96], HIP = -50; // the head turns on the neck, the body leans from the hips
 function handAt(p) { const y = p.ay - HIP, a = Math.cos(p.u), b = Math.sin(p.u); return [p.ax * a - y * b, HIP + p.ax * b + y * a]; }
 function drawHero(id, p, col, t, o = {}) { // feet at 0,0, facing right
-  const h = HEROES[id], k = o.pal || { m: col, d: shade(col, -.32), l: shade(col, .4), a: ALT[col] };
+  const h = HEROES[id], k = o.pal || { m: col, d: shade(col, -.32), l: shade(col, .4), a: ALT[col] || '#ffffff' }, wear = o.wear || wearOf(id); if (wear.trim) k.a = wear.trim; k.hat = !!wear.hat;
   c.save(); c.translate(p.x, p.y); c.translate(0, -70); c.rotate(p.r); c.translate(0, 70); c.scale(2 - p.sq, p.sq);
   const arm = h.arm(k), hand = h.hand(k), leg = h.leg(k), boot = h.boot(k), lean = f => { c.save(); c.translate(0, HIP); c.rotate(p.u); c.translate(0, -HIP); f(); c.restore(); };
   // back to front: cape, far arm, legs, chest, far hand, near arm, head
@@ -144,6 +145,7 @@ function drawHero(id, p, col, t, o = {}) { // feet at 0,0, facing right
     c.translate(q, h.low || 0);
     if (h.oneEye) { c.save(); c.beginPath(); c.rect(-30, -40, 45, 80); c.clip(); eyes(eye, t); c.restore(); } else eyes(eye, t);
     if (!h.nomouth) mouth(o.mouth || eye);
+    if (wear.face) FACES[wear.face].draw(t); if (wear.hat) { c.translate(-q * .5 + (h.hat ? h.hat[0] : 0), h.hat ? h.hat[1] - (h.low || 0) : 0); HATS[wear.hat].draw(t); }
     c.restore();
   });
   c.restore();
@@ -152,16 +154,16 @@ function drawHero(id, p, col, t, o = {}) { // feet at 0,0, facing right
 // What the body should be doing right now. Returned values are eased toward by the game loop.
 function heroPose(id, st, t, n, clock) {
   const h = HEROES[id], s = Math.sin, p = { ...P0 };
-  if (id === 'army') { p.wa = -.2; p.ax = 50; p.ay = -67; p.bx = 22; p.by = -58; } if (h.shieldArm) { p.bx = -30; p.by = -62; }
+  if (h.ranged) { p.wa = -.2; p.ax = 50; p.ay = -67; p.bx = 22; p.by = -58; } if (h.shieldArm) { p.bx = -30; p.by = -62; }
   switch (st) {
     case 'idle': p.sq = 1 + .022 * s(clock * 5.5); p.ay += 4 * s(clock * 5.5); p.by += 4 * s(clock * 5.5 + 1); p.hy = 1.8 * s(clock * 5.5 - .9); p.hr = .05 * s(clock * 2.75 - .6); p.hq = -2 - 6 * ease(s(clock * .9) * 3 - 1.6); p.u = .02 * s(clock * 2.75); p.wa += .08 * s(clock * 5.5); break;
     case 'run': { const a = clock * 13; p.fx = s(a) * 30; p.fy = -Math.max(0, Math.cos(a)) * 20; p.gx = -s(a) * 30; p.gy = -Math.max(0, -Math.cos(a)) * 20; p.u = .16; p.hx = 3; p.hy = 2.5 * s(a * 2 - .8); p.hr = .07 * s(a * 2 - .8); p.y = -Math.abs(Math.cos(a)) * 6; p.ax = 38 - s(a) * 16; p.bx = -18 + s(a) * 24; break; }
     case 'hit': {
       const go = t > (n === 3 ? .13 : .06); p.hx = go ? 7 : -4; p.hy = go ? 2 : 0; p.hr = go ? .1 : -.1; p.hq = go ? 2 : -6; // wind up looking back a touch, then lead with the chin
-      if (id === 'army') {
+      if (h.ranged) {
         if (n < 3) { p.ax = go ? 38 : 48; p.ay = -74; p.wa = 0; p.u = go ? -.1 : 0; p.bx = 18; p.by = -70; p.fx = 26; p.gx = -24; }
         else if (go) { p.bx = 64; p.by = -92; p.u = .28; p.ax = 14; p.ay = -58; p.wa = .1; p.fx = 30; p.gx = -30; } else { p.bx = -66; p.by = -134; p.u = -.22; }
-      } else if (id === 'dino') {
+      } else if (h.beast) {
         if (n === 1) { p.hx = go ? 9 : -4; p.hy = go ? 4 : 0; p.hr = go ? .42 : -.3; p.u = go ? .42 : -.14; p.ax = go ? 26 : 40; p.ay = -64; p.bx = -50; p.fx = 34; p.gx = -30; }
         else if (n === 2) { if (go) { p.ax = 80; p.ay = -74; p.bx = 72; p.by = -98; p.u = .2; p.fx = 32; p.gx = -30; } else { p.ax = 76; p.ay = -130; p.bx = -64; p.by = -142; p.u = -.15; } }
         else { p.hr = -.16; p.hx = 0; p.y = -16; p.ax = 66; p.ay = -104; p.bx = -64; p.by = -104; }
@@ -172,13 +174,14 @@ function heroPose(id, st, t, n, clock) {
       } else {
         if (n === 1) { p.ax = go ? 92 : 30; p.ay = go ? -86 : -72; p.u = go ? .16 : -.1; p.fx = 32; p.gx = -28; }
         else if (n === 2) { p.bx = go ? 88 : -46; p.by = go ? -84 : -76; p.ax = 30; p.ay = -62; p.u = go ? .2 : -.05; p.fx = 32; p.gx = -30; }
+        else if (h.kick) { if (go) { p.fx = 92; p.fy = -66; p.gx = -16; p.gy = -14; p.y = -26; p.u = -.3; p.ax = 40; p.ay = -100; p.bx = -52; p.by = -76; p.hr = -.05; p.hx = 2; } else { p.sq = .88; p.fx = 20; p.gx = -20; p.ax = 34; p.ay = -84; p.bx = 14; p.by = -76; p.u = .14; } }
         else if (go) { p.ax = 76; p.ay = -148; p.hr = -.3; p.hx = -1; p.y = -46; p.u = -.06; p.fy = -8; p.gy = 6; } else { p.sq = .87; p.ax = 34; p.ay = -46; p.u = .2; p.fx = 26; p.gx = -26; }
       }
       break;
     }
     case 'jump': p.hr = -.16; p.hy = -2; p.fy = -16; p.fx = 26; p.gy = -8; p.gx = -24; p.ax = 78; p.ay = -124; p.bx = -66; p.by = -126; p.wa = -1; break;
     case 'dive': p.r = .5; p.hx = 5; p.hr = .06; p.fx = 40; p.fy = 0; p.gx = -14; p.gy = -20; p.ax = 68; p.ay = -92; p.bx = -58; p.by = -112; p.wa = .3; break;
-    case 'shield': p.sq = .94; p.hx = -3; p.hy = 4; p.hr = .12; p.ax = 44; p.ay = -68; p.bx = h.shieldArm ? 54 : 30; p.by = -72; p.fx = 26; p.gx = -26; p.u = -.05; p.wa = id === 'army' ? -.25 : -.55; break;
+    case 'shield': p.sq = .94; p.hx = -3; p.hy = 4; p.hr = .12; p.ax = 44; p.ay = -68; p.bx = h.shieldArm ? 54 : 30; p.by = -72; p.fx = 26; p.gx = -26; p.u = -.05; p.wa = h.ranged ? -.25 : -.55; break;
     case 'hurt': p.r = -.35; p.ax = 78; p.ay = -108; p.bx = -60; p.by = -112; p.fx = 34; p.fy = -14; p.hr = -.2; p.hx = -4; p.hq = -6; p.wa = -.7; break;
     case 'down': p.y = 34; p.fx = 48; p.fy = -34; p.gx = 24; p.gy = -34; p.ax = 44; p.ay = -56; p.bx = -40; p.by = -50; p.hr = .06 + .2 * s(clock * 3); p.hx = 5 * s(clock * 3); p.hq = -3 + 5 * s(clock * 3 + 1); p.hy = 3; p.wa = .05; break;
     case 'win': { const j = Math.abs(s(clock * 6)); p.y = -j * 34; p.sq = .94 + j * .08; p.ax = 78; p.ay = -128 - 8 * s(clock * 12); p.bx = -68; p.by = -130 + 8 * s(clock * 12); p.wa = -1.2 + .25 * s(clock * 6); p.hr = -.08 + .15 * s(clock * 6 - .7); p.hq = -4 + 4 * s(clock * 3); p.hy = 2 - j * 4; p.fx = 22 + j * 8; p.gx = -22 - j * 8; break; }

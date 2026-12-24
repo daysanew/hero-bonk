@@ -1,6 +1,6 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Icon maker</title><style>html,body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id="i"></canvas>
 <!-- Draws the app icon. Screenshot it square, then resize to 512, 192 and 180 for icons/. -->
-<script src="../js/draw.js"></script><script src="../js/heroes.js"></script>
+<script src="../js/draw.js"></script><script src="../js/heroes.js"></script><script src="../js/heroes2.js"></script><script src="../js/wear.js"></script>
 <script>
 const s = innerWidth, cv = document.getElementById('i'); cv.width = cv.height = s; c = cv.getContext('2d'); c.scale(s / 512, s / 512);
 c.fillStyle = '#ffd23e'; c.fillRect(0, 0, 512, 512); rays(256, 270, 420, .1, ['#ff5fb4', '#ffd23e', '#9b4dff', '#ffd23e', '#2fa8ff', '#ffd23e', '#3bd65c', '#ffd23e'], 16);
