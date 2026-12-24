@@ -8,8 +8,7 @@ cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; c = cv.getContex
 const POSES = [['idle'], ['run', 0, 0, .12], ['run', 0, 0, .36], ['hit', .02, 1], ['hit', .2, 1], ['hit', .02, 2], ['hit', .2, 2], ['hit', .02, 3], ['hit', .3, 3], ['jump'], ['dive'], ['shield'], ['hurt'], ['down'], ['win', 0, 0, .26], ['power'], ['fly']];
 const label = (s, x, y) => { c.fillStyle = '#123'; c.font = '11px sans-serif'; c.textAlign = 'center'; c.fillText(s, x, y); };
 function hero(id, st, t, n, clk, x, y, z) {
-  const back = st === 'shield' || (st === 'hit' && (n === 2 || (id === 'army' && n === 3 && t > .13)));
-  line([[x - 60 * z, y], [x + 60 * z, y]], 1, '#5a9'); at(x, y, 0, z, z, () => drawHero(id, heroPose(id, st, t, n, clk), SUITS[HEROES[id].col], clk, { eye: heroEye(st), bf: back }));
+  line([[x - 60 * z, y], [x + 60 * z, y]], 1, '#5a9'); at(x, y, 0, z, z, () => drawHero(id, heroPose(id, st, t, n, clk), SUITS[HEROES[id].col], clk, { eye: heroEye(st) }));
 }
 const id = q.get('id') || 'super', s = q.get('s') || 'line';
 function grid(n, w, h, f) { const cols = Math.floor(W / w); for (let i = 0; i < n; i++) f(i, (i % cols + .5) * w, (Math.floor(i / cols) + 1) * h - 30); }

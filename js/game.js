@@ -359,7 +359,10 @@ function updFight(dt) {
 }
 function easePose(dt) {
   const h = F.h, tgt = heroPose(F.id, h.st === 'super' ? superPose() : h.st, h.t, h.n, T), r = kd(dt, h.st === 'hit' || h.st === 'hurt' || h.st === 'dive' ? 34 : h.st === 'shield' ? 26 : 15);
-  for (const k in tgt) h.pose[k] = lerp(h.pose[k], tgt[k], r);
+  const was = h.pose.u + h.pose.r, v = h.neck || (h.neck = { hr: 0, hx: 0, hy: 0, hq: 0 }), d = Math.min(dt, .033);
+  for (const k in tgt) if (!(k in v)) h.pose[k] = lerp(h.pose[k], tgt[k], r);
+  v.hr -= clamp(h.pose.u + h.pose.r - was, -.3, .3) * 7; // the head is springy: it trails behind when the body snaps, then settles
+  for (const k in v) { v[k] += ((tgt[k] - h.pose[k]) * 420 - v[k] * 24) * d; h.pose[k] += v[k] * d; }
 }
 const superPose = () => { const t = F.h.t; if (F.id === 'dino') return t > 1.6 && t < 2.1 ? 'jump' : 'power'; if (F.id === 'knight') return t < 1.3 ? 'power' : 'hit'; if (F.id === 'super') return t < .6 ? 'power' : 'fly'; return 'power'; };
 
@@ -504,7 +507,7 @@ function drawFight() {
   if (sup) drawSuper(); else {
     const sp = h.spin > 0 ? (1 - h.spin) * TAU : h.st === 'hit' && F.id === 'dino' && h.n === 3 ? clamp(h.t / .34, 0, 1) * TAU : 0, blink = h.inv > 0 && h.st !== 'hurt' && F.phase === 'fight'; c.save(); if (blink) c.globalAlpha = .6 + .3 * Math.sin(T * 12);
     c.translate(h.x, h.y); if (sp) { c.translate(0, -80); if (F.id === 'dino' && h.st === 'hit') c.scale(Math.cos(sp) || .1, 1); else c.rotate(sp); c.translate(0, 80); }
-    drawHero(F.id, h.pose, F.col, T, { eye: heroEye(h.st), bf: h.st === 'hit' && (h.n === 2 || (F.id === 'army' && h.n === 3 && h.t > .13)) || h.st === 'shield' }); c.restore();
+    drawHero(F.id, h.pose, F.col, T, { eye: heroEye(h.st) }); c.restore();
     if (h.st === 'hit') drawSwing();
     if (h.st === 'shield') { const left = F.V.hold ? 1 - h.wear / F.V.hold : 1, k = popIn(h.t / .16) * (F.V.hold && !F.V.timed ? .72 + .28 * left : 1); c.save(); if (F.V.hold && !F.V.timed && left < .4) c.translate(Math.sin(T * 60) * 3, 0); c.globalAlpha = .42; ell(h.x + 8, -84, 92 * k, 100 * k, shade(F.col, .45), 0); c.globalAlpha = .95; ell(h.x + 8, -84, 92 * k, 100 * k, null, 6); c.beginPath(); c.arc(h.x + 8, -84, 80 * k, -2.5, -1.7); c.lineWidth = 9; c.strokeStyle = '#fff'; c.stroke(); c.restore(); }
     if (h.st === 'down') for (let i = 0; i < 4; i++) { const a = T * 4 + i * TAU / 4; star(h.x + 5 + Math.cos(a) * 46, -168 + Math.sin(a) * 12, 10, RAINBOW[i], 4, a); }

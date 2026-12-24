@@ -1,5 +1,5 @@
 // Lets the game run with no internet (car rides!). Tries the network first so updates show up right away.
-const CACHE = 'hero-bonk-v2';
+const CACHE = 'hero-bonk-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'js/draw.js', 'js/sound.js', 'js/heroes.js', 'js/grumps.js', 'js/stages.js', 'js/game.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hero-bonk-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
