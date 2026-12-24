@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero Bonk</title>
+<meta name="description" content="A colorful, no-reading-needed fighting game for little heroes. Bonk the grumpiness out of silly monsters!">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#7a3cff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hero Bonk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#7a3cff;position:fixed;inset:0;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#safe{position:fixed;visibility:hidden;pointer-events:none;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+</style>
+</head>
+<body>
+<canvas id="game" role="img" aria-label="Hero Bonk, a tap-to-play fighting game"></canvas>
+<div id="safe"></div>
+<script src="js/draw.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/heroes.js"></script>
+<script src="js/grumps.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

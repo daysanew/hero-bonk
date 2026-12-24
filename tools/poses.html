@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Hero Bonk pose sheet</title>
+<!-- Checks how every character is put together. poses.html?s=poses&id=super | ?s=line | ?s=grumps | ?s=strip&id=ninja&st=hit&n=1 ; &bone=1 shows the joints -->
+<style>body{margin:0;background:#bfe9ff}canvas{display:block}</style><canvas id="p"></canvas>
+<script src="../js/draw.js"></script><script src="../js/heroes.js"></script><script src="../js/grumps.js"></script>
+<script>
+const q = new URLSearchParams(location.search), cv = document.getElementById('p'), W = innerWidth, H = innerHeight, D = 2;
+cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; c = cv.getContext('2d'); c.scale(D, D);
+const POSES = [['idle'], ['run', 0, 0, .12], ['run', 0, 0, .36], ['hit', .02, 1], ['hit', .2, 1], ['hit', .02, 2], ['hit', .2, 2], ['hit', .02, 3], ['hit', .3, 3], ['jump'], ['dive'], ['shield'], ['hurt'], ['down'], ['win', 0, 0, .26], ['power'], ['fly']];
+const label = (s, x, y) => { c.fillStyle = '#123'; c.font = '11px sans-serif'; c.textAlign = 'center'; c.fillText(s, x, y); };
+function hero(id, st, t, n, clk, x, y, z) {
+  const back = st === 'shield' || (st === 'hit' && (n === 2 || (id === 'army' && n === 3 && t > .13)));
+  line([[x - 60 * z, y], [x + 60 * z, y]], 1, '#5a9'); at(x, y, 0, z, z, () => drawHero(id, heroPose(id, st, t, n, clk), SUITS[HEROES[id].col], clk, { eye: heroEye(st), bf: back }));
+}
+const id = q.get('id') || 'super', s = q.get('s') || 'line';
+function grid(n, w, h, f) { const cols = Math.floor(W / w); for (let i = 0; i < n; i++) f(i, (i % cols + .5) * w, (Math.floor(i / cols) + 1) * h - 30); }
+if (s === 'line') { const cols = +q.get('c') || 3, w = W / cols, z = w / 190; HERO_IDS.forEach((h, i) => hero(h, q.get('st') || 'idle', +q.get('t') || 0, +q.get('n') || 0, +q.get('k') || 0, (i % cols + .5) * w, (Math.floor(i / cols) + 1) * w * 1.25 - 20, z)); }
+if (s === 'poses') grid(POSES.length, W / 5, H / 4, (i, x, y) => { const [st, t = 0, n = 0, k = 0] = POSES[i]; hero(id, st, t, n, k, x, y, Math.min(W / 5 / 200, H / 4 / 245)); label(st + (n || '') + (t ? ' ' + t : ''), x, y + 22); });
+if (s === 'grumps') { const M = ['grump', 'tell', 'hurt', 'dizzy', 'happy'], a = +q.get('a') || 0; for (let r = 0; r < 3; r++) M.forEach((m, i) => { const w = W / 5, h = H / 3, z = Math.min(w / 270, h / 290); at((i + .5) * w, (r + 1) * h - 16, 0, z, z, () => GRUMPS[a + r].draw(m, i * .4, m === 'tell' ? 1 : 0)); }); }
+</script>
