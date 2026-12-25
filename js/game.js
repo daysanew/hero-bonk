@@ -134,6 +134,7 @@ const ICON = {
   map: () => { svg('M-28 -18L-9 -26L9 -18L28 -26V18L9 26L-9 18L-28 26Z', '#fff', 5.5); line([[-9, -24], [-9, 16]], 4); line([[9, -16], [9, 24]], 4); star(18, 0, 8, '#ff3b4e', 0); },
   sound: () => { svg('M-28 -10H-14L4 -24V24L-14 10H-28Z', '#fff', 5.5); if (Snd.muted) { line([[14, -10], [32, 10]], 6); line([[32, -10], [14, 10]], 6); } else { curve(13, -10, 20, 0, 13, 10, 5); curve(21, -18, 33, 0, 21, 18, 5); } },
   back: () => svg('M14 -24L-26 0L14 24Z', '#fff', 6), lock: () => { c.beginPath(); c.arc(0, -8, 14, Math.PI, 0); c.lineTo(14, 4); c.moveTo(-14, -8); c.lineTo(-14, 4); c.lineWidth = 14; c.strokeStyle = OUT; c.stroke(); c.lineWidth = 6; c.strokeStyle = '#dfe8f8'; c.stroke(); box(-24, -4, 48, 36, 9, '#ffd23e', 5.5); ell(0, 12, 6, 6, OUT, 0); },
+  games: () => [[-25, -25, '#ff3b4e'], [3, -25, '#ffd23e'], [-25, 3, '#2ecc57'], [3, 3, '#2f86ff']].forEach(([x, y, q]) => box(x, y, 22, 22, 6, q, 5)),
   heart: () => heart(0, 0, 26, '#fff', 6), who: () => { [[16, -4, .8, '#ffd23e'], [-10, 0, 1, '#fff']].forEach(([x, y, s, q]) => at(x, y, 0, s, s, () => { svg('M-24 30Q-24 4 0 4Q24 4 24 30Z', q, 6); ell(0, -12, 15, 15, q, 6); })); }
 };
 function soundBtn(x, y, r) { button({ id: 'snd', x, y, r, fire() { Snd.muted = save.mute = !Snd.muted; store(); } }, '#31c8ff', ICON.sound); }
@@ -185,6 +186,7 @@ const TITLE = {
     const r = L.port ? Math.min(74 * L.k, VH * .1) : 50 * L.k;
     button({ id: 'play', main: true, x: L.port ? cx : VW - safe.r - r * 1.7, y: VH - safe.b - r * 1.5, r, fire() { goFull(); if (players() > 1) { Snd.say('Who is playing?'); go(PLAYERS); } else { Snd.say('Pick your hero!'); go(PICK); } } }, '#2ecc57', ICON.play, { pulse: true, glow: true });
     soundBtn(VW - safe.r - 36, safe.t + 36, 24); button({ id: 'who', x: safe.l + 40, y: safe.t + 40, r: 28, fire() { goFull(); Snd.say('Who is playing?'); go(PLAYERS); } }, '#31c8ff', ICON.who);
+    button({ id: 'games', x: safe.l + 40, y: VH - safe.b - 40, r: 28, fire() { store(); location.href = '../'; } }, '#ffffff', ICON.games); // the page with all the kids' games
   },
   tap(x, y) { spray('star', x, y, 8, 260); Snd.play('pop'); }
 };

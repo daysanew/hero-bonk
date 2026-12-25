@@ -59,6 +59,8 @@ Each monster on the map shows the most peppers it has been beaten on. Within a l
 
 ## For grown-ups
 
+The button with four colored tiles on the title screen goes back to the page with all the games, https://daysanew.github.io/.
+
 Works upright or sideways. For full screen with no browser bars, open it on the phone and choose **Add to Home Screen**. After the first visit it also plays with no internet.
 
 It is plain HTML and JavaScript with no build step. All art is drawn in code and all sound is synthesized, so there are no assets apart from the app icons. To run it locally:
