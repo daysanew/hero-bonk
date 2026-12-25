@@ -39,7 +39,7 @@ Object.assign(HEROES, {
     }
   },
   fire: {
-    say: 'Fire fighter!', name: 'FIREFIGHTER', col: 0, unlock: 12, ranged: true, jet: { col: '#4fd2ff', hi: '#e3faff', ball: '#4fd2ff' }, leg: k => k.d, boot: () => '#3b3550', arm: k => k.m, hand: () => '#3b3550', collar: k => k.d,
+    say: 'Fire fighter!', name: 'FIREFIGHTER', col: 0, unlock: 12, ranged: true, jet: { kind: 'foam', reach: 52, col: '#4fd2ff', hi: '#e3faff', ball: '#4fd2ff' }, leg: k => k.d, boot: () => '#3b3550', arm: k => k.m, hand: () => '#3b3550', collar: k => k.d,
     back() { box(-51, -100, 25, 54, 11, '#ffd23e'); box(-44, -108, 11, 10, 3, '#8fa0c0', 4); },
     body(k) { box(-28, -80, 59, 9, 1, '#fff6a8', 0); box(-26, -71, 56, 4, 1, '#c9d3ea', 0); line([[10, -98], [10, -46]], 4.5, k.d); box(-28, -60, 56, 11, 4, '#3b3550', 4.5); box(4, -62, 13, 15, 3, '#ffd23e', 4); },
     head(k, eye, t, q) {
@@ -69,7 +69,7 @@ Object.assign(HEROES, {
     }
   },
   wizard: {
-    say: 'Wizard! Abra cadabra!', name: 'WIZARD', col: 5, unlock: 18, ranged: true, jet: { col: '#ff7df0', hi: '#fff', ball: '#ffe14d', type: 'star', snd: 'magic' }, leg: k => k.d, boot: () => '#7a4a2c', arm: k => k.m, hand: () => SKIN, collar: k => k.a,
+    say: 'Wizard! Abra cadabra!', name: 'WIZARD', col: 5, unlock: 18, ranged: true, jet: { kind: 'magic', reach: 58, col: '#ff7df0', hi: '#fff', ball: '#ffe14d', type: 'star', snd: 'magic' }, leg: k => k.d, boot: () => '#7a4a2c', arm: k => k.m, hand: () => SKIN, collar: k => k.a,
     back() { },
     body(k) { svg('M-28 -56L29 -56L39 -22Q28 -14 20 -22Q10 -13 1 -21Q-10 -13 -18 -21Q-28 -14 -37 -22Z', k.m); star(-14, -34, 7, k.a, 0); star(20, -36, 6, k.a, 0); star(-16, -78, 6, k.a, 0); box(-28, -61, 57, 11, 4, k.a, 4.5); },
     head(k, eye, t, q) {
@@ -88,7 +88,7 @@ Object.assign(HEROES, {
     }
   },
   astro: {
-    say: 'Astronaut! Blast off!', name: 'ASTRONAUT', col: 10, unlock: 22, hat: [0, -5], ranged: true, jet: { col: '#8dff5c', hi: '#fff', ball: '#8dff5c', type: 'star', snd: 'laser' }, leg: k => k.m, boot: k => k.a, arm: k => k.m, hand: k => k.a, collar: () => '#8fa0c0',
+    say: 'Astronaut! Blast off!', name: 'ASTRONAUT', col: 10, unlock: 22, hat: [0, -5], ranged: true, jet: { kind: 'rings', col: '#8dff5c', hi: '#fff', ball: '#8dff5c', type: 'star', snd: 'laser' }, leg: k => k.m, boot: k => k.a, arm: k => k.m, hand: k => k.a, collar: () => '#8fa0c0',
     back(k, t) { const f = Math.sin(t * 22) * 5; svg('M-46 -46L-38 -26L-30 -46Z', '#ff8a1f', 4.5); ell(-38, -42 + f * .3, 5, 8, '#ffe14d', 0); box(-53, -100, 29, 55, 10, '#c9d3ea'); box(-47, -92, 17, 9, 3, k.a, 4); },
     body(k) { box(-4, -88, 30, 22, 5, '#c9d3ea', 4.5); ['#ff3b4e', '#ffd23e', '#2ecc57'].forEach((q, i) => ell(3 + i * 8, -81, 3, 3, q, 0)); box(1, -75, 20, 5, 2, '#4fd2ff', 0); box(-28, -60, 56, 10, 4, k.a, 4.5); box(-26, -92, 14, 9, 2, '#2f86ff', 3.5); },
     head(k, eye, t, q) { ell(0, -2, 48, 46, k.m); ell(-40, 2, 9, 13, k.a, 4.5); box(-20 + q, -28, 63, 58, 25, '#ffd9b3', 5); ell(-20, -32, 12, 6, '#fff', 0, -.6); curve(22 + q, -20, 34 + q, -18, 36 + q, -6, 5, 'rgba(255,255,255,.9)'); },

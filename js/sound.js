@@ -56,6 +56,13 @@ const Snd = (() => {
     rattle: () => { for (let i = 0; i < 7; i++) tone(rnd(700, 1200), 500, .05, 'square', .13, i * .06); },
     cluck: () => { [0, .12, .24].forEach(d => tone(620, 420, .08, 'square', .14, d)); tone(520, 980, .22, 'square', .14, .38); },
     siren: () => { for (let i = 0; i < 4; i++) tone(i % 2 ? 560 : 760, i % 2 ? 560 : 760, .24, 'square', .12, i * .24); },
+    baa: () => { for (let i = 0; i < 8; i++) tone(i % 2 ? 430 : 350, i % 2 ? 350 : 430, .08, 'sawtooth', .13, i * .07); },
+    thunder: () => { noise(.12, 5000, .6, 'highpass'); noise(.95, 420, .9, 'lowpass', 60); tone(90, 28, .9, 'sawtooth', .3, .04); },
+    dig: () => { for (let i = 0; i < 6; i++) { tone(rnd(110, 170), 60, .08, 'triangle', .4, i * .09); } noise(.55, 500, .35, 'bandpass', 900); },
+    horn: () => { tone(233, 236, .22, 'sawtooth', .17); tone(349, 352, .5, 'sawtooth', .17, .2); tone(175, 176, .5, 'triangle', .3, .2); },
+    trumpet: () => { tone(380, 900, .22, 'sawtooth', .16); tone(900, 640, .4, 'sawtooth', .16, .2); tone(450, 320, .4, 'square', .08, .2); },
+    vroom: () => { tone(70, 260, .5, 'sawtooth', .25); tone(105, 390, .5, 'square', .1); noise(.45, 300, .3, 'lowpass', 1400); },
+    rock: () => { [[52, 0], [52, .14], [55, .28], [57, .46]].forEach(([n, d]) => [0, 7, 12].forEach(q => tone(hz(n + q), hz(n + q), .2, 'sawtooth', .1, d))); },
     whistle: () => { tone(1900, 2100, .12, 'sine', .25); tone(2100, 2500, .35, 'sine', .25, .14); }
   };
   // Little 4-bar tunes. Numbers are notes of the major scale; 0 is a rest.
@@ -68,11 +75,15 @@ const Snd = (() => {
     d: { bpm: 140, key: 57, ch: [6, 5, 4, 5], mel: [6, 0, 8, 0, 10, 8, 6, 0, 5, 0, 7, 0, 9, 7, 5, 0, 4, 0, 6, 0, 8, 6, 4, 0, 5, 7, 9, 0, 12, 0, 9, 0], w: 'square' },
     e: { bpm: 118, key: 58, ch: [6, 6, 3, 3], mel: [6, 0, 0, 10, 0, 9, 10, 0, 6, 0, 0, 8, 0, 7, 8, 0, 3, 0, 5, 0, 7, 0, 5, 0, 10, 9, 8, 7, 6, 0, 3, 0], w: 'triangle' },
     f: { bpm: 136, key: 63, ch: [1, 3, 4, 5], mel: [8, 0, 5, 0, 3, 5, 8, 0, 7, 0, 5, 0, 3, 5, 7, 0, 6, 0, 8, 0, 11, 0, 8, 6, 9, 0, 7, 0, 5, 7, 9, 12], w: 'square' },
+    g: { bpm: 142, key: 64, ch: [1, 6, 4, 5], mel: [5, 5, 3, 5, 8, 0, 5, 0, 6, 6, 5, 6, 8, 0, 6, 0, 4, 4, 6, 8, 10, 0, 8, 0, 9, 8, 7, 5, 7, 0, 5, 0], w: 'square' },
+    h: { bpm: 122, key: 62, ch: [1, 4, 1, 5], mel: [3, 0, 5, 6, 0, 5, 3, 0, 4, 0, 6, 8, 0, 6, 4, 0, 5, 0, 8, 10, 0, 8, 5, 0, 7, 0, 9, 7, 0, 5, 2, 0], w: 'triangle' },
+    i: { bpm: 134, key: 59, ch: [6, 3, 4, 5], mel: [6, 0, 10, 0, 8, 9, 10, 0, 7, 0, 10, 0, 7, 5, 3, 0, 4, 0, 8, 0, 6, 8, 11, 0, 9, 0, 7, 9, 12, 0, 9, 0], w: 'square' },
+    final: { bpm: 162, key: 57, ch: [6, 4, 5, 6], mel: [6, 6, 10, 6, 13, 0, 10, 0, 4, 4, 8, 4, 11, 0, 8, 0, 5, 5, 9, 5, 12, 0, 9, 11, 13, 12, 10, 8, 6, 0, 10, 0], w: 'sawtooth' },
     boss: { bpm: 154, key: 55, ch: [6, 6, 4, 5], mel: [6, 6, 0, 6, 8, 0, 6, 0, 10, 10, 0, 8, 6, 0, 8, 0, 8, 8, 0, 6, 4, 0, 6, 8, 9, 0, 7, 0, 12, 11, 9, 7], w: 'sawtooth' }
   };
   const SC = [0, 2, 4, 5, 7, 9, 11], deg = n => { n--; return SC[n % 7] + 12 * Math.floor(n / 7); };
   function sched() {
-    if (!ac || ac.state !== 'running' || !song || muted) return;
+    if (!ac || ac.state !== 'running' || !SONGS[song] || muted) return;
     const s = SONGS[song], dt = 30 / s.bpm; if (nextT < ac.currentTime) nextT = ac.currentTime + .05;
     while (nextT < ac.currentTime + .22) {
       const i = step % 32, b = i % 8, ch = s.ch[i >> 3], loop = (step >> 5) % 4, n = s.mel[i];

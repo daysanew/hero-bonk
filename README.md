@@ -1,6 +1,6 @@
 # Hero Bonk
 
-A colorful fighting game for little kids. Pick from 15 heroes, bonk the grumpiness out of 24 silly monsters across four worlds, and make friends with all of them. No reading needed, no ads, nothing to install.
+A colorful fighting game for little kids. Pick from 24 heroes, bonk the grumpiness out of 42 silly monsters across seven worlds, chase down the giant grump cloud, and make friends with everybody. No reading needed, no ads, nothing to install.
 
 ## How to play
 
@@ -15,18 +15,30 @@ A colorful fighting game for little kids. Pick from 15 heroes, bonk the grumpine
 - Running out of hearts just means tap, tap, tap to get back up. You can't lose.
 - Tap the balloons for hearts and star power.
 - Every new friend brings a prize: a new hero, a hat or a silly face.
+- The monster tamer calls in the friends you have already made to do the bonking.
 - Progress is saved on the phone. Replaying a friend makes them a touch tougher, up to three times.
 
 ## The worlds
 
-| World | Monsters | Special trick |
-| --- | --- | --- |
-| Rainbow Land | Slime, sock, crab, robot, yeti, dragon | |
-| Wild Island | Monkey, cactus, octopus, shark, lava lump, T Rex | Splashes a wave along the ground |
-| Spooky Castle | Ghost, pumpkin, mummy, bat, skeleton, Big Frank | Turns see-through and charges |
-| Outer Space | Alien, moon mouse, saucer, space rock, worm, Robot King | Hops up and lands with a shock wave |
+| World | Monsters |
+| --- | --- |
+| Rainbow Land | Slime, sock, crab, robot, yeti, dragon |
+| Wild Island | Monkey, cactus, octopus, shark, lava lump, T Rex |
+| Spooky Castle | Ghost, pumpkin, mummy, bat, skeleton, Big Frank |
+| Outer Space | Alien, moon mouse, saucer, space rock, worm, Robot King |
+| Candy Land | Gummy bear, donut, cupcake, lollipop, popcorn, Ginger King |
+| Splash Bay | Pufferfish, jellyfish, turtle, clam, lantern fish, Big Blue |
+| Stormy Sky | Bird, thunder sheep, snowman, tornado, lightning bolt, The Grump Cloud |
 
-Beat a world's boss to open the next one. The arrows at the bottom of the map move between worlds.
+Beat a world's boss to open the next one. The arrows at the bottom of the map move between worlds. The little cloud that sneaks away after every fight is the very last boss, and it takes every friend made along the way to flatten it.
+
+Every monster fights its own way. They hop, roll, dig, swoop out of the sky, vanish, send babies, throw things that come back, and more. Bosses get mad when they are half beaten and add new moves. The list for each monster is the `FIGHTS` table at the end of `js/grumps3.js`; the moves themselves are in `js/moves.js`.
+
+## Players, and starting over
+
+The blue button on the title screen opens **Who is playing?** There is room for four players, each with their own heroes, friends, clothes and pepper level. Once there are two or more, the game asks who is playing every time.
+
+The trash can on a player starts that player over from the beginning. It asks a times-table question first, so small fingers can't do it by accident. Changed your mind? The orange arrow on the empty card brings the old player back, until that card is wiped again.
 
 ## Dress up
 

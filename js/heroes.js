@@ -154,14 +154,16 @@ function drawHero(id, p, col, t, o = {}) { // feet at 0,0, facing right
 // What the body should be doing right now. Returned values are eased toward by the game loop.
 function heroPose(id, st, t, n, clock) {
   const h = HEROES[id], s = Math.sin, p = { ...P0 };
-  if (h.ranged) { p.wa = -.2; p.ax = 50; p.ay = -67; p.bx = 22; p.by = -58; } if (h.shieldArm) { p.bx = -30; p.by = -62; }
+  if (h.ranged) { p.wa = -.4; p.ax = 48; p.ay = -80; p.bx = 22; p.by = -66; } if (h.shieldArm) { p.bx = -30; p.by = -62; }
   switch (st) {
     case 'idle': p.sq = 1 + .022 * s(clock * 5.5); p.ay += 4 * s(clock * 5.5); p.by += 4 * s(clock * 5.5 + 1); p.hy = 1.8 * s(clock * 5.5 - .9); p.hr = .05 * s(clock * 2.75 - .6); p.hq = -2 - 6 * ease(s(clock * .9) * 3 - 1.6); p.u = .02 * s(clock * 2.75); p.wa += .08 * s(clock * 5.5); break;
     case 'run': { const a = clock * 13; p.fx = s(a) * 30; p.fy = -Math.max(0, Math.cos(a)) * 20; p.gx = -s(a) * 30; p.gy = -Math.max(0, -Math.cos(a)) * 20; p.u = .16; p.hx = 3; p.hy = 2.5 * s(a * 2 - .8); p.hr = .07 * s(a * 2 - .8); p.y = -Math.abs(Math.cos(a)) * 6; p.ax = 38 - s(a) * 16; p.bx = -18 + s(a) * 24; break; }
     case 'hit': {
       const go = t > (n === 3 ? .13 : .06); p.hx = go ? 7 : -4; p.hy = go ? 2 : 0; p.hr = go ? .1 : -.1; p.hq = go ? 2 : -6; // wind up looking back a touch, then lead with the chin
       if (h.ranged) {
-        if (n < 3) { p.ax = go ? 38 : 48; p.ay = -74; p.wa = 0; p.u = go ? -.1 : 0; p.bx = 18; p.by = -70; p.fx = 26; p.gx = -24; }
+        if (n < 3 && h.summon) { p.ax = 58; p.ay = -112; p.wa = -.15; p.hr = -.12; p.bx = -40; p.by = -72; p.u = go ? .04 : -.08; } // blows the horn
+        else if (n < 3 && h.jet && h.jet.kind === 'magic') { p.ax = go ? 72 : 44; p.ay = go ? -106 : -142; p.wa = go ? -.12 : -1.5; p.u = go ? .08 : -.1; p.bx = -40; p.by = -84; p.fx = 28; p.gx = -26; } // a flick of the wand
+        else if (n < 3) { p.ax = go ? 44 : 54; p.ay = -98; p.wa = 0; p.u = go ? -.08 : 0; p.bx = 26; p.by = -88; p.fx = 26; p.gx = -24; } // up at the shoulder
         else if (go) { p.bx = 64; p.by = -92; p.u = .28; p.ax = 14; p.ay = -58; p.wa = .1; p.fx = 30; p.gx = -30; } else { p.bx = -66; p.by = -134; p.u = -.22; }
       } else if (h.beast) {
         if (n === 1) { p.hx = go ? 9 : -4; p.hy = go ? 4 : 0; p.hr = go ? .42 : -.3; p.u = go ? .42 : -.14; p.ax = go ? 26 : 40; p.ay = -64; p.bx = -50; p.fx = 34; p.gx = -30; }
